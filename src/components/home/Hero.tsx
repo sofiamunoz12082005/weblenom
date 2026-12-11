@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { intro, tagline } from "@/content/site";
-import type { InstagramPost } from "@/lib/instagram";
+import type { InstagramPost } from "@/lib/instagram-types";
 import InstagramStrip from "./InstagramStrip";
 import HeroMontage from "./HeroMontage";
 
