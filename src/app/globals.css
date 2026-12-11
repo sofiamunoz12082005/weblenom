@@ -23,9 +23,6 @@ body { font-family: var(--font-sans); }
 .dot { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 9999px; background: var(--color-lenom); }
 
 @media (hover: none) { .cursor-ui { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
 
 
 /* Huecos de foto vivos: color que cambia + luz que se desplaza */
@@ -47,10 +44,8 @@ body { font-family: var(--font-sans); }
   animation: ph-drift 11s ease-in-out infinite alternate;
   mix-blend-mode: soft-light;
 }
-@media (prefers-reduced-motion: reduce) { .ph, .ph-light { animation: none; } }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { [class*="animation:marquee"] { animation: none !important; } }
 
 /* Enlace sutil con subrayado animado y flecha */
 .link-line { position: relative; display: inline-flex; align-items: center; gap: 0.6em; padding-bottom: 4px; }
@@ -65,12 +60,10 @@ body { font-family: var(--font-sans); }
 .js-reveal.is-in .rv { transform: none; }
 .js-reveal .rv-clip { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1); }
 .js-reveal.is-in .rv-clip { clip-path: inset(0 0 0 0); }
-@media (prefers-reduced-motion: reduce) { .js-reveal .rv, .js-reveal .rv-clip { transform: none; clip-path: none; } }
 
 /* Deriva lateral lenta de las fotos */
 @keyframes drift { from { translate: -14px 0; } to { translate: 14px 0; } }
 .drift { animation: drift 9s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .drift { animation: none; } }
 
 /* Cursor: blanco con modo "diferencia" para verse sobre cualquier fondo */
 .cursor { background: #fff; mix-blend-mode: difference; color: #000; }

@@ -17,10 +17,6 @@ export default function HeroMontage() {
   useGSAP(
     () => {
       const slides = gsap.utils.toArray<HTMLElement>(".slide");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(slides.slice(1), { autoAlpha: 0 });
-        return;
-      }
       gsap.set(slides, { zIndex: (i) => slides.length - i });
       const tl = gsap.timeline({ repeat: -1 });
       slides.forEach((el, i) => {

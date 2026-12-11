@@ -26,7 +26,7 @@ export default function InstagramEmbeds({ urls }: { urls: string[] }) {
   }, []);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused) return;
     const t = setInterval(() => setI((n) => (n >= max ? 0 : n + 1)), EVERY);
     return () => clearInterval(t);
   }, [paused, max]);
@@ -36,9 +36,10 @@ export default function InstagramEmbeds({ urls }: { urls: string[] }) {
   return (
     <div
       className="relative"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onPointerDown={(e) => { startX.current = e.clientX; setPaused(true); }}
+      // Con ratón se para mientras está encima; en el móvil sigue avanzando solo
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setPaused(false); }}
+      onPointerDown={(e) => { startX.current = e.clientX; }}
       onPointerUp={(e) => {
         if (startX.current !== null && Math.abs(e.clientX - startX.current) > 40) go(e.clientX < startX.current ? 1 : -1);
         startX.current = null;

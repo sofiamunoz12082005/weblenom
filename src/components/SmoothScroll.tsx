@@ -21,8 +21,8 @@ export default function SmoothScroll() {
   useEffect(() => { autoRef.current = auto; }, [auto]);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = reduced ? null : new Lenis({ lerp: 0.1 });
+    // Sin depender de "reducir movimiento" del móvil: el recorrido se apaga con el botón.
+    const lenis = new Lenis({ lerp: 0.1 });
     let raf = 0;
     if (lenis) {
       lenis.on("scroll", ScrollTrigger.update);
@@ -66,7 +66,7 @@ export default function SmoothScroll() {
     raf = requestAnimationFrame(loop);
 
     const start = () => {
-      if (!autoRef.current || reduced || document.documentElement.style.overflow === "hidden") return;
+      if (!autoRef.current || document.documentElement.style.overflow === "hidden") return;
       nextStops = stops().filter((s) => s > window.scrollY + 5);
       active = true;
       setRunning(true);
