@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Media from "@/components/Media";
 import Closing from "@/components/home/Closing";
-import InstagramGrid from "@/components/InstagramGrid";
+import InstagramEmbeds from "@/components/InstagramEmbeds";
 import { about, igAccounts } from "@/content/site";
-import { getInstagramFeed } from "@/lib/instagram";
+import { pinnedUrls } from "@/lib/instagram";
 
 export const metadata: Metadata = { title: "About us — LENOM" };
 
-export default async function About() {
-  const { posts, isDemo } = await getInstagramFeed();
+export default function About() {
   return (
     <main>
       <PageHeader eyebrow="About us" title={"Leemos\nla cultura"} lead={about.lead} />
@@ -24,8 +23,8 @@ export default async function About() {
         </div>
       </section>
 
-      <section className="px-5 py-32 md:px-10">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <section className="py-32">
+        <div className="mb-12 px-5 md:px-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-serif text-6xl md:text-8xl">Instagram</h2>
           <ul className="flex flex-wrap gap-2">
             {igAccounts.map((a) => (
@@ -37,7 +36,7 @@ export default async function About() {
             ))}
           </ul>
         </div>
-        <InstagramGrid posts={posts} isDemo={isDemo} />
+        <InstagramEmbeds urls={pinnedUrls()} />
       </section>
       <Closing />
     </main>

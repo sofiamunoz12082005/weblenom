@@ -21,7 +21,7 @@ const envKey = (a: Account) => `INSTAGRAM_TOKEN_${a.replace(".", "_").toUpperCas
 const url = (a: Account) => `https://www.instagram.com/${a}/`;
 
 // Enlaces de posts concretos (embed oficial, sin token). Pegar aquí: https://www.instagram.com/p/XXXX/
-const pinned: { account?: Account; permalink: string }[] = [
+export const pinned: { account?: Account; permalink: string }[] = [
   { permalink: "https://www.instagram.com/p/Dgz-xzkR5UI/" },
   { permalink: "https://www.instagram.com/p/Dgz8e4xFqhK/" },
   { permalink: "https://www.instagram.com/p/DgsXlFXx4yH/" },
@@ -86,3 +86,6 @@ export async function getInstagramFeed(): Promise<{ posts: InstagramPost[]; isDe
 }
 
 export const instagramTokenEnvKeys = accounts.map(envKey);
+
+/** Enlaces de los posts fijados (se muestran en grande con el embed oficial). */
+export const pinnedUrls = () => pinned.map((p) => p.permalink);
