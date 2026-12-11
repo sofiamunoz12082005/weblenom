@@ -27,3 +27,7 @@ La web solo lee `Aprobadas` y comprueba la carpeta antes de servir cada archivo.
 ## Tareas automáticas (`vercel.json`)
 - Día 1 de cada mes, 9:00 (Madrid): email a `REMINDER_EMAIL` para subir material, con el nº de archivos pendientes.
 - Diario: refresco de galerías. Semanal: renovación de tokens de Instagram.
+
+## SEO e IA (robots, sitemap, llms.txt)
+- `/robots.txt`, `/sitemap.xml`, `/llms.txt` y datos estructurados `Organization` (schema.org) se generan desde `src/content/site.ts`.
+- Mientras sea prototipo todo va en `noindex`. Para la web definitiva: `SITE_URL=https://dominio-final` y `SITE_INDEXABLE=true`. Entonces se permiten Google, Bing y los rastreadores de IA (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…).
