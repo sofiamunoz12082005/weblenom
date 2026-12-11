@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
+import Media from "@/components/Media";
 import Closing from "@/components/home/Closing";
 import { sectors } from "@/content/site";
 import { getAlbums } from "@/lib/drive";
+import BrandsReel from "@/components/BrandsReel";
 
 export const metadata: Metadata = { title: "Our brands — LENOM" };
 
@@ -16,18 +18,21 @@ export default async function Brands() {
       <section className="border-t border-line px-5 py-20 md:px-10">
         <h2 className="label mb-10">Sectores</h2>
         <ul className="grid gap-x-6 md:grid-cols-2">
-          {sectors.map((s) => (
-            <li key={s.name} className="flex items-baseline justify-between gap-6 border-b border-line py-5">
-              <span className="font-serif text-4xl md:text-5xl">{s.name}</span>
+          {sectors.map((s, i) => (
+            <li key={s.name} className="group flex items-center justify-between gap-6 border-b border-line py-5">
+              <span className="flex items-center gap-4">
+                <Media seed={i} label="" className="h-0 w-0 transition-all duration-500 group-hover:h-14 group-hover:w-14" />
+                <span className="font-serif text-4xl transition-transform duration-500 group-hover:translate-x-2 md:text-5xl">{s.name}</span>
+              </span>
               <span className="label text-right text-mute">{s.text}</span>
             </li>
           ))}
         </ul>
       </section>
-      <section className="px-5 pb-32 md:px-10">
-        <h2 className="label mb-10">Portafolio</h2>
+      <section className="pb-32">
+        <h2 className="label mb-10 px-5 md:px-10">Portafolio</h2>
         {brands.length ? (
-          <ul className="grid gap-x-6 gap-y-16 md:grid-cols-2">
+          <ul className="grid gap-x-6 gap-y-16 px-5 md:grid-cols-2 md:px-10">
             {brands.map((b) => (
               <li key={b.name} className="group">
                 <div className="relative aspect-[4/5] overflow-hidden bg-bone" data-cursor="Ver">
@@ -43,7 +48,7 @@ export default async function Brands() {
             ))}
           </ul>
         ) : (
-          <p className="max-w-xl text-mute">El portafolio se cargará desde Google Drive (Brands › Aprobadas) en cuanto LENOM confirme qué marcas se pueden mostrar.</p>
+          <BrandsReel />
         )}
       </section>
       <Closing />

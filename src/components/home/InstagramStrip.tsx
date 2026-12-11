@@ -34,7 +34,7 @@ export default function InstagramStrip({ posts, isDemo }: { posts: InstagramPost
     <div className="flex items-center gap-5 border-t border-line bg-paper py-3 pl-5 pr-5 md:gap-8 md:pl-10 md:pr-10">
       <div className="hidden shrink-0 md:block">
         <span className="label block">Instagram</span>
-        <span className="label block text-mute">{isDemo ? "Demo" : "En directo"}</span>
+        <span className="label block text-mute">{isDemo ? "Demo" : "Últimos posts"}</span>
       </div>
       <div className="flex-1 overflow-hidden [--step:100%] md:[--step:calc(100%/3)]" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
         <ul

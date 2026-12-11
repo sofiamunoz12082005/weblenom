@@ -6,7 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { heroSlides } from "@/content/hero";
 
 const HOLD = 2.6; // segundos por foto
-const tones = ["#161615", "#2a2723", "#1d1c1a", "#33302b", "#121212", "#24221f"];
+// Mientras no hay fotos: tonos de los eventos de @lenom.es (velas, rojos, noche)
+const tones = ["#6b1d1a", "#2f3a4a", "#8a3b1e", "#3a2419", "#14161c", "#b3261e"];
 
 // "Vídeo" hecho con fotos: cada foto entra con una cortina y un zoom lento (efecto Ken Burns).
 // Pesa mucho menos que un vídeo y se actualiza solo cambiando las fotos.
@@ -41,7 +42,10 @@ export default function HeroMontage() {
             {s.src ? (
               <Image src={s.src} alt={s.alt} fill priority={i === 0} sizes="100vw" className="object-cover" />
             ) : (
-              <span className="label absolute left-[8%] top-[18%] text-white/40">Foto {i + 1} de eventos LENOM — pendiente</span>
+              <>
+              <span className="ph-light" aria-hidden />
+              <span className="label absolute left-[8%] top-[18%] text-white/50">Foto {i + 1} de eventos LENOM — pendiente</span>
+              </>
             )}
           </div>
         </div>

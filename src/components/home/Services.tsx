@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { services } from "@/content/site";
+import Media from "../Media";
 
 // Escena 3: los servicios como tipografía gigante. Al pasar el cursor, una imagen flota y le sigue.
 export default function Services() {
@@ -53,8 +54,8 @@ export default function Services() {
           </li>
         ))}
       </ul>
-      <div ref={float} className="pointer-events-none absolute left-0 top-0 hidden h-72 w-56 bg-[#cfcbc3] md:block" aria-hidden>
-        <span className="label absolute bottom-3 left-3 text-ink/50">Foto del servicio</span>
+      <div ref={float} className="pointer-events-none absolute left-0 top-0 hidden h-72 w-56 md:block" aria-hidden>
+        <Media seed={2} label="Foto del servicio" className="h-full w-full" />
       </div>
     </section>
   );
