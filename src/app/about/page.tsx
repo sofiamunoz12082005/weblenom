@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
-import Media from "@/components/Media";
+import Image from "next/image";
+import { officePhotos } from "@/content/hero";
 import Closing from "@/components/home/Closing";
 import InstagramEmbeds from "@/components/InstagramEmbeds";
 import { about, igAccounts } from "@/content/site";
@@ -13,7 +14,16 @@ export default function About() {
     <main>
       <PageHeader eyebrow="About us" title={"Leemos\nla cultura"} lead={about.lead} />
       <section className="grid grid-cols-12 gap-4 px-5 md:gap-6 md:px-10">
-        <Media tone="dark" className="col-span-12 h-[70vh] md:col-span-8" label="Equipo / oficina — material pendiente" />
+        <div className="col-span-12 overflow-hidden md:col-span-8">
+          <ul className="flex h-[70vh] w-max gap-4 [animation:marquee_40s_linear_infinite_reverse] md:gap-6">
+            {[...officePhotos, ...officePhotos].map((p, i) => (
+              <li key={i} aria-hidden={i >= officePhotos.length} className="relative h-full w-[52vh] shrink-0 overflow-hidden">
+                <Image src={p.src} alt={p.alt} fill sizes="40vw" className="object-cover" priority={i === 0} />
+              </li>
+            ))}
+          </ul>
+          <p className="label mt-3 text-mute">Oficina · Ciudad de México</p>
+        </div>
         <div className="col-span-12 flex flex-col justify-end md:col-span-4">
           <p className="text-lg leading-relaxed">{about.body}</p>
           <dl className="label mt-10 grid grid-cols-2 gap-6 text-mute">

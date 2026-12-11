@@ -66,3 +66,13 @@ body { font-family: var(--font-sans); }
 .js-reveal .rv-clip { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1); }
 .js-reveal.is-in .rv-clip { clip-path: inset(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { .js-reveal .rv, .js-reveal .rv-clip { transform: none; clip-path: none; } }
+
+/* Deriva lateral lenta de las fotos */
+@keyframes drift { from { translate: -14px 0; } to { translate: 14px 0; } }
+.drift { animation: drift 9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .drift { animation: none; } }
+
+/* Cursor: blanco con modo "diferencia" para verse sobre cualquier fondo */
+.cursor { background: #fff; mix-blend-mode: difference; color: #000; }
+.cursor.is-hover { background: #fff; }
+@media (hover: hover) { .has-cursor, .has-cursor a, .has-cursor button { cursor: none; } }

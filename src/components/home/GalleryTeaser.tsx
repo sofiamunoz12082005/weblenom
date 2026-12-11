@@ -19,7 +19,7 @@ export default function GalleryTeaser() {
       <div className="grid grid-cols-12 gap-4 md:gap-6">
         {tiles.map((t) => (
           <Reveal key={t.seed} className={t.c}>
-            <Link href="/gallery" data-cursor="Ver" className="rv-clip block h-full">
+            <Link href="/gallery" data-cursor="Ver" className="rv-clip drift block h-full" style={{ animationDelay: `-${t.seed * 3}s` }}>
               <Media seed={t.seed} label={t.label} className="h-full w-full" />
             </Link>
           </Reveal>
