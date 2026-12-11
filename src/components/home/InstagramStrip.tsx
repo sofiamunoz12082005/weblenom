@@ -5,7 +5,7 @@ export default function InstagramStrip({ posts, isDemo }: { posts: InstagramPost
   const loop = [...posts, ...posts];
   return (
     <div className="flex items-center gap-5 border-t border-line bg-paper py-3 pl-5 md:pl-10">
-      <a href="https://www.instagram.com/lenompb/" target="_blank" rel="noreferrer" className="shrink-0">
+      <a href="https://www.instagram.com/lenom.es/" target="_blank" rel="noreferrer" className="shrink-0">
         <span className="label block">Instagram</span>
         <span className="label block text-mute">@lenompb · @lenom.es{isDemo && " · demo"}</span>
       </a>

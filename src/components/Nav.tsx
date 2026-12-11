@@ -26,7 +26,7 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,color] ${pathname === "/" && overHero && !open ? "text-white" : "text-ink"} ${open ? "bg-paper" : ""} transition-transform duration-500 ${hidden && !open ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-50 ${pathname === "/" && overHero && !open ? "text-white" : "text-ink"} ${open ? "bg-paper" : ""} transition-transform duration-500 ${hidden && !open ? "-translate-y-full" : ""}`}
     >
       <div className="flex items-center justify-between px-5 py-5 md:px-10">
         <Logo />
