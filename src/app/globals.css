@@ -27,4 +27,3 @@ body { font-family: var(--font-sans); }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-@keyframes marquee { to { transform: translateX(-50%); } }

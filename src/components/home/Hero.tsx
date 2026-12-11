@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { intro, tagline } from "@/content/site";
 import type { InstagramPost } from "@/lib/instagram";
 import InstagramStrip from "./InstagramStrip";
+import HeroMontage from "./HeroMontage";
 
 const video = process.env.NEXT_PUBLIC_HERO_VIDEO; // vídeo real de LENOM cuando exista
 
@@ -37,9 +38,9 @@ export default function Hero({ posts, isDemo }: { posts: InstagramPost[]; isDemo
         {video ? (
           <video className="absolute inset-0 h-full w-full object-cover" src={video} autoPlay muted loop playsInline />
         ) : (
-          <span className="label absolute right-5 top-24 text-white/40 md:right-10">Vídeo de eventos LENOM — pendiente</span>
+          <HeroMontage />
         )}
-        <div className="hero-copy absolute inset-x-0 bottom-0 p-5 pb-8 text-white md:p-10">
+        <div className="hero-copy absolute inset-x-0 bottom-0 z-10 p-5 pb-8 text-white md:p-10">
           <h1 className="font-serif text-[13vw] leading-[0.9] md:text-[7.5vw]">
             {tagline[0]}<br /><em>{tagline[1]}</em>
           </h1>

@@ -17,14 +17,14 @@ export const intro = "Agencia de comunicación, relaciones públicas y producci�
 export const manifesto =
   "Desde 2007, entre la Ciudad de México y Madrid, conectamos marcas con la cultura que importa: moda, belleza, joyería, diseño, gastronomía y entretenimiento.";
 
-// Servicios según el mapa mental
+// Servicios según lenompb.com (decisión de Sofia, 11 dic)
 export const services = [
-  "Marketing",
-  "Influencers",
-  "Diseño",
-  "Digital",
+  "Relaciones Públicas",
+  "Branding",
   "Producción",
-  "Social Listening",
+  "Digital",
+  "Influencer Marketing",
+  "Análisis y Tendencias",
 ];
 
 export const offices = ["Ciudad de México", "Madrid"];
