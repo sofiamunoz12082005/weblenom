@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ffffff;
+  --color-bone: #f4f3ef;
+  --color-ink: #0e0e0e;
+  --color-mute: #8a8a86;
+  --color-line: #e4e3de;
+  --color-lenom: #ffe600; /* solo como acento mínimo */
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-family), ui-serif, Georgia, serif;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); }
+
+/* Etiquetas pequeñas en mayúsculas, como los posts de @lenompb */
+.label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* El punto amarillo: el único amarillo de la web */
+.dot { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 9999px; background: var(--color-lenom); }
+
+@media (hover: none) { .cursor-ui { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
