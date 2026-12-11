@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LENOM · Web (prototipo no oficial)
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 · TypeScript · Tailwind 4 · GSAP + Lenis · Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install && npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Contenido
+- Textos: `src/content/site.ts` · Fotos del hero: `src/content/hero.ts` + `public/hero/`
+- Fotos y vídeos: Google Drive (abajo) · Instagram: `src/lib/instagram.ts`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Google Drive (sin programar)
+```
+LENOM Web/
+  Monte y Monte/  Gallery/  Brands/  Hero/
+    Subidas/      ← el equipo sube aquí (no se publica)
+    Aprobadas/    ← mover aquí = publicar
+      <Álbum>/    ← opcional: un evento o una marca (descripción de la carpeta = texto de la marca)
+```
+1. Google Cloud → crear proyecto → activar **Google Drive API** → crear **cuenta de servicio** → clave JSON.
+2. Compartir la carpeta `LENOM Web` con el email de la cuenta de servicio como **Lector**.
+3. En Vercel añadir las variables de `.env.example`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+La web solo lee `Aprobadas` y comprueba la carpeta antes de servir cada archivo. Se refresca cada hora (o al instante con `/api/revalidate`).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tareas automáticas (`vercel.json`)
+- Día 1 de cada mes, 9:00 (Madrid): email a `REMINDER_EMAIL` para subir material, con el nº de archivos pendientes.
+- Diario: refresco de galerías. Semanal: renovación de tokens de Instagram.
