@@ -46,13 +46,24 @@ export default function InstagramStrip({ posts, isDemo }: { posts: InstagramPost
               <a href={p.permalink} target="_blank" rel="noreferrer" data-cursor="Ver" className="group flex items-center gap-3">
                 <span className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden p-1.5 text-center md:h-20 md:w-20 ${p.kind === "text" ? "border border-line" : "bg-[#cfcbc3]"}`}>
                   {p.kind === "text" && <span className="text-[7px] uppercase leading-tight tracking-wider">{p.text}</span>}
+                  {p.kind === "embed" && (
+                    // Embed oficial recortado: solo se ve la imagen del post (sin cabecera)
+                    <iframe
+                      src={`${p.permalink}embed/`}
+                      title="Post de Instagram"
+                      loading="lazy"
+                      tabIndex={-1}
+                      className="pointer-events-none absolute left-0 top-0 h-[600px] w-[400px] origin-top-left scale-[0.2] border-0 md:scale-[0.25]"
+                      style={{ marginTop: "-14px" }}
+                    />
+                  )}
                   {p.image && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   )}
                 </span>
                 <span className="min-w-0">
-                  <span className="label block group-hover:underline">@{p.account}</span>
+                  <span className="label block group-hover:underline">{p.account ? `@${p.account}` : "Instagram"}</span>
                   <span className="label block truncate text-mute">{p.kind === "text" ? p.text : p.caption ?? "Ver post"}</span>
                 </span>
               </a>

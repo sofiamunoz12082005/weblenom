@@ -21,7 +21,13 @@ const envKey = (a: Account) => `INSTAGRAM_TOKEN_${a.replace(".", "_").toUpperCas
 const url = (a: Account) => `https://www.instagram.com/${a}/`;
 
 // Enlaces de posts concretos (embed oficial, sin token). Pegar aquí: https://www.instagram.com/p/XXXX/
-const pinned: { account: Account; permalink: string }[] = [];
+const pinned: { account?: Account; permalink: string }[] = [
+  { permalink: "https://www.instagram.com/p/Dgz-xzkR5UI/" },
+  { permalink: "https://www.instagram.com/p/Dgz8e4xFqhK/" },
+  { permalink: "https://www.instagram.com/p/DgsXlFXx4yH/" },
+  { permalink: "https://www.instagram.com/p/C5BWo2KK4xl/" },
+  { permalink: "https://www.instagram.com/p/DgxbbPIjIIl/" },
+];
 
 const demo: InstagramPost[] = [
   { id: "p1", account: "lenompb", kind: "text", text: "We are all Lenom", permalink: url("lenompb") },

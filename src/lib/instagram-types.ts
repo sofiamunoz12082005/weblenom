@@ -4,7 +4,7 @@ export type Account = (typeof accounts)[number];
 
 export type InstagramPost = {
   id: string;
-  account: Account;
+  account?: Account; // desconocida en posts fijados por enlace
   permalink: string;
   kind: "text" | "image" | "embed";
   text?: string;
