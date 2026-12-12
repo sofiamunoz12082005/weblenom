@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { usePrefs } from "./Prefs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +16,7 @@ const IDLE = 5000; // ms sin tocar nada para que vuelva a arrancar
 // sección y se detiene en cuanto la persona toca, hace scroll o pulsa una tecla.
 export default function SmoothScroll() {
   const pathname = usePathname();
+  const { t } = usePrefs();
   const [auto, setAuto] = useState(true);
   const [running, setRunning] = useState(false);
   const autoRef = useRef(auto);
@@ -113,7 +115,7 @@ export default function SmoothScroll() {
       className="label fixed bottom-5 left-5 z-[50] flex items-center gap-2 rounded-full bg-paper/90 px-4 py-2.5 text-ink shadow-[0_0_0_1px_#e4e3de] backdrop-blur md:bottom-8 md:left-8"
     >
       <span className={`h-2 w-2 rounded-full ${running ? "animate-pulse bg-lenom" : "bg-mute"}`} aria-hidden />
-      {auto ? (running ? "Recorrido automático" : "Auto en pausa") : "Auto apagado"}
+      {auto ? (running ? t("autoOn") : t("autoPaused")) : t("autoOff")}
     </button>
   );
 }

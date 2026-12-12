@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { intro, tagline } from "@/content/site";
 import HeroMontage from "./HeroMontage";
+import { usePrefs } from "../Prefs";
 
 const video = process.env.NEXT_PUBLIC_HERO_VIDEO; // vídeo real de LENOM cuando exista
 
@@ -12,6 +13,7 @@ const video = process.env.NEXT_PUBLIC_HERO_VIDEO; // vídeo real de LENOM cuando
 // Al bajar, el vídeo se recoge en un marco y deja ver el blanco.
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const { t } = usePrefs();
 
   useGSAP(
     () => {
@@ -45,8 +47,8 @@ export default function Hero() {
           <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <p className="max-w-sm text-sm text-white/80">{intro}</p>
             <div className="flex gap-8">
-              <Link href="/gallery" className="label link-line">Ver galería <span className="arrow">→</span></Link>
-              <Link href="/contact" className="label link-line text-white/70">Contacto <span className="arrow">→</span></Link>
+              <Link href="/gallery" className="label link-line">{t("viewGallery")} <span className="arrow">→</span></Link>
+              <Link href="/contact" className="label link-line text-white/70">{t("contact")} <span className="arrow">→</span></Link>
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import Cursor from "@/components/Cursor";
+import Prefs from "@/components/Prefs";
 import { indexable, organizationJsonLd, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -34,10 +35,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c") }}
         />
-        <SmoothScroll />
-        <Cursor />
-        <Nav />
-        {children}
+        <Prefs>
+          <SmoothScroll />
+          <Cursor />
+          <Nav />
+          {children}
+        </Prefs>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { usePrefs } from "./Prefs";
 
 declare global {
   interface Window { instgrm?: { Embeds: { process: () => void } } }
@@ -10,13 +11,14 @@ const EVERY = 4000; // ms entre pasos
 
 // Carrusel de posts reales (embed oficial). Avanza solo, se para al tocarlo y se puede deslizar.
 export default function InstagramEmbeds({ urls }: { urls: string[] }) {
+  const { t, consent, setConsent } = usePrefs();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [perView, setPerView] = useState(1);
   const startX = useRef<number | null>(null);
   const max = Math.max(0, urls.length - perView);
 
-  useEffect(() => { window.instgrm?.Embeds.process(); }, [urls]);
+  useEffect(() => { if (consent === "all") window.instgrm?.Embeds.process(); }, [urls, consent]);
 
   useEffect(() => {
     const update = () => setPerView(window.innerWidth >= 1280 ? 3 : window.innerWidth >= 768 ? 2 : 1);
@@ -32,6 +34,20 @@ export default function InstagramEmbeds({ urls }: { urls: string[] }) {
   }, [paused, max]);
 
   const go = (d: number) => setI((n) => Math.min(max, Math.max(0, n + d)));
+
+  if (consent !== "all") {
+    return (
+      <div className="px-5 md:px-10">
+        <div className="flex flex-col items-start gap-5 border border-line p-8 md:p-12">
+          <p className="max-w-md text-lg">{t("igBlocked")}</p>
+          <div className="flex flex-wrap gap-6">
+            <button onClick={() => setConsent("all")} data-magnetic className="label rounded-full bg-ink px-6 py-3 text-white">{t("cookieEnable")}</button>
+            {urls[0] && <a href={urls[0]} target="_blank" rel="noreferrer" className="label link-line">{t("igOpen")}</a>}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -59,7 +75,7 @@ export default function InstagramEmbeds({ urls }: { urls: string[] }) {
                 data-instgrm-version="14"
                 style={{ margin: 0, width: "100%", minWidth: 0, maxWidth: "100%", border: "1px solid #e4e3de", borderRadius: 0, boxShadow: "none", background: "#fff" }}
               >
-                <a href={u} target="_blank" rel="noreferrer" className="label flex aspect-[4/5] items-center justify-center text-mute">Ver post en Instagram</a>
+                <a href={u} target="_blank" rel="noreferrer" className="label flex aspect-[4/5] items-center justify-center text-mute">{t("igOpen")}</a>
               </blockquote>
             </div>
           ))}
