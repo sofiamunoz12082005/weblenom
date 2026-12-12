@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 31536000 },
+  compress: true,
   partialPrefetching: true,
   turbopack: {
     rules: {

@@ -7,8 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SPEED = 70; // px por segundo en modo automático
-const PAUSE = 2200; // ms de parada al llegar a cada sección
+const SPEED = 120; // px por segundo en modo automático
+const PAUSE = 1400; // ms de parada al llegar a cada sección
 const IDLE = 5000; // ms sin tocar nada para que vuelva a arrancar
 
 // Scroll suave (Lenis) + "modo vídeo": la página se recorre sola, se para un momento en cada

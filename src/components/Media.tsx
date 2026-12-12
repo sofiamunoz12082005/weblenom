@@ -26,8 +26,7 @@ export default function Media({ label = "Material LENOM pendiente", tone = "mid"
   const light = p === palettes[4] || (tone === "light" && n % 3 === 0);
   const style = {
     "--c1": p[0], "--c2": p[1], "--c3": p[2], "--c4": p[3],
-    animationDelay: `-${n % 12}s`,
-    animationDuration: `${12 + (n % 7)}s`,
+    animationDelay: `-${(n % 4) * 5}s`,
   } as CSSProperties;
   return (
     <div className={`ph relative overflow-hidden ${light ? "text-ink/50" : "text-white/60"} ${className}`} style={style}>

@@ -27,17 +27,18 @@ body { font-family: var(--font-sans); }
 
 /* Huecos de foto vivos: color que cambia + luz que se desplaza */
 @keyframes ph-color {
-  0% { background-color: var(--c1); }
-  33% { background-color: var(--c2); }
-  66% { background-color: var(--c3); }
-  100% { background-color: var(--c4); }
+  0%, 20% { background-color: var(--c1); }
+  25%, 45% { background-color: var(--c2); }
+  50%, 70% { background-color: var(--c3); }
+  75%, 95% { background-color: var(--c4); }
+  100% { background-color: var(--c1); }
 }
 @keyframes ph-drift {
   0% { transform: translate(-30%, -20%) scale(1); }
   50% { transform: translate(20%, 10%) scale(1.3); }
   100% { transform: translate(-10%, 25%) scale(1.1); }
 }
-.ph { background-color: var(--c1); animation: ph-color 14s ease-in-out infinite alternate; }
+.ph { background-color: var(--c1); animation: ph-color 20s ease-in-out infinite; /* un color nuevo cada 5 s */ will-change: background-color; }
 .ph-light {
   position: absolute; inset: -20%;
   background: radial-gradient(circle at 50% 50%, rgb(255 236 200 / 0.35), transparent 55%);
