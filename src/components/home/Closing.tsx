@@ -6,7 +6,7 @@ export default function Closing() {
   return (
     <footer className="border-t border-line px-5 pt-24 md:px-10">
       <p className="label mb-6 text-mute">¿Hablamos?</p>
-      <Link href="/contact" data-cursor="Escribir" className="group flex items-center gap-4 font-serif text-[18vw] leading-[0.85] md:text-[12vw]">
+      <Link href="/contact" data-cursor="Escribir" className="group flex items-center gap-4 font-serif text-[18vw] leading-[1] md:text-[12vw]">
         Get in <em>touch</em>
         <span className="dot !h-[0.12em] !w-[0.12em] scale-0 transition-transform duration-500 group-hover:scale-100" aria-hidden />
       </Link>

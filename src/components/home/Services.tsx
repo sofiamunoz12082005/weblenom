@@ -17,7 +17,7 @@ export default function Services() {
             <Link href="/what-we-do" className="group grid grid-cols-12 items-center gap-4 py-5 md:py-6">
               <span className="label col-span-2 text-mute md:col-span-1">0{i + 1}</span>
               <span className="rv-mask col-span-10 md:col-span-7">
-                <span className="rv block font-serif text-[11vw] leading-[0.95] transition-transform duration-500 group-hover:translate-x-3 md:text-[5.5vw]" style={{ transitionDelay: `${i * 70}ms` }}>
+                <span className="rv block font-serif text-[11vw] leading-[1.2] transition-transform duration-500 group-hover:translate-x-3 md:text-[5.5vw]" style={{ transitionDelay: `${i * 70}ms` }}>
                   {s.name}
                 </span>
               </span>

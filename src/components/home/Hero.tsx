@@ -41,7 +41,7 @@ export default function Hero() {
           <HeroMontage />
         )}
         <div className="hero-copy absolute inset-x-0 bottom-0 z-10 p-5 pb-8 text-white md:p-10">
-          <h1 className="font-serif text-[13vw] leading-[0.9] md:text-[7.5vw]">
+          <h1 className="font-serif text-[13vw] leading-[1.02] md:text-[7.5vw]">
             {tagline[0]}<br /><em>{tagline[1]}</em>
           </h1>
           <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

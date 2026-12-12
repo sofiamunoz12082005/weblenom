@@ -21,7 +21,7 @@ export default function Reel() {
   return (
     <section className="py-24">
       <div className="mb-12 flex flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between md:px-10">
-        <h2 className="font-serif text-6xl leading-[0.95] md:text-8xl">Marcas <em>&amp; eventos</em></h2>
+        <h2 className="font-serif text-6xl leading-[1.05] md:text-8xl">Marcas <em>&amp; eventos</em></h2>
         <div className="flex gap-8">
           <Link href="/brands" className="label link-line" data-magnetic>Our brands <span className="arrow">→</span></Link>
           <Link href="/monte-y-monte" className="label link-line" data-magnetic>Monte y Monte <span className="arrow">→</span></Link>

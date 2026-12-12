@@ -73,7 +73,7 @@ export default function Nav() {
           <ul>
             {[{ href: "/" }, ...nav, { href: "/contact" }].map((l, i) => (
               <li key={l.href} className="overflow-hidden">
-                <Link href={l.href} onClick={() => setOpen(false)} className="menu-item group flex items-baseline gap-4 font-serif text-[13vw] leading-[1] md:text-[6.5vw]">
+                <Link href={l.href} onClick={() => setOpen(false)} className="menu-item group flex items-baseline gap-4 font-serif text-[13vw] leading-[1.25] md:text-[6.5vw]">
                   <span className="label text-white/40">0{i + 1}</span>
                   <span className="transition-all duration-500 group-hover:translate-x-4 group-hover:italic">{label(l.href)}</span>
                   {pathname === l.href && <span className="dot !h-3 !w-3 self-center" aria-hidden />}
